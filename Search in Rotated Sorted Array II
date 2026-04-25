@@ -1,0 +1,70 @@
+25/04/2025
+
+Bruteforce:
+class Solution {
+    public boolean search(int[] nums, int target) {
+        
+        //Iterate through the entire array, if the pointer
+        //arr is equal to target return true, else return false.
+
+        for(int arr : nums){
+            if(arr == target)
+            return true;
+        }
+        return false;
+
+    }
+}
+
+Complexity: O(n), O(1)
+
+Optimal Solution:
+class Solution {
+    public boolean search(int[] nums, int target) {
+
+        int low = 0, high = nums.length - 1;
+
+        while(low <= high){
+            int mid = (low + high)/2;
+        
+        //if mid element is the target
+        if(nums[mid] == target)
+        return true;
+
+        //Next we need to handle duplicates or else cannot determine
+        //the sorted side
+        if(nums[low] == nums[mid] && nums[low] == nums[high]){
+            low++;
+            high--;
+            continue;
+        }
+        
+
+        //When left half is sorted
+        if(nums[low] <= nums[mid]){
+            if(nums[low] <= target && target <= nums[mid]){
+                high = mid-1; //Search left
+            }
+            else{
+                low = mid+1; //Search right
+            }
+        }
+
+        //When right half is sorted
+        if(nums[mid] <= nums[high]){
+            if(nums[mid] <= target && target <= nums[high]){
+                low = mid+1; //Search right
+            }
+            else{
+                high = mid-1; //Search left
+            }
+        }
+        }
+        
+        //If target is not found
+        return false;
+    }
+}
+
+//TC: O(logN) for best and average case and O(N/2) for worst case
+//SC: O(1)
